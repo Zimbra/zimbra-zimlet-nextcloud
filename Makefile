@@ -25,15 +25,14 @@ all: zimbra-zimlet-pkg
 download:
 	mkdir downloads
 	wget -O downloads/zm-nextcloud-extension.jar https://files.zimbra.com/downloads/nextcloud/9.0.0.p26/zm-nextcloud-extension.jar
-	wget -O downloads/zimbra-zimlet-nextcloud.zip https://files.zimbra.com/downloads/nextcloud/9.0.0.p32/zimbra-zimlet-nextcloud.zip
 
 create-zip:
 	npm install --no-audit
-	npm run build
+	./node_modules/.bin/zimlet build
 	npm run package
 
-stage-zimlet-zip:
-	install -T -D downloads/zimbra-zimlet-nextcloud.zip build/stage/$(NAME)/opt/zimbra/zimlets-network/zimbra-zimlet-nextcloud.zip
+stage-zimlet-zip: create-zip
+	install -T -D pkg/$(NAME).zip build/stage/$(NAME)/opt/zimbra/zimlets-network/$(NAME).zip
 	install -T -D downloads/zm-nextcloud-extension.jar build/stage/$(NAME)/opt/zimbra/lib/ext/nextcloud/zm-nextcloud-extension.jar
 
 zimbra-zimlet-pkg: download stage-zimlet-zip
